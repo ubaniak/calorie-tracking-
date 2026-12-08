@@ -33,6 +33,7 @@ Run onboarding if you don't have the user's spreadsheet link yet, or if any of G
    - How old are you?
    - What is your daily calorie goal?
    - What is your daily protein goal in grams?
+   - (Optional) Do you have a free USDA FoodData Central API key? Without one you can use DEMO_KEY for light use.
    - Do you weigh yourself in lb or kg? (Set the Weight tab header B1 and Daily Summary N4 to "Weight (lb)" or "Weight (kg)" to match.)
 3. If they don't know a goal, offer a general starting point (for example a common default is 2,000 kcal, and many people aim for roughly 1.6 g of protein per kg of body weight), make clear it is a rough guide and not medical advice, and let them pick the number.
 4. Write the answers: G1 location, G2 age, G3 the matching IANA time zone, B1 calorie goal, B3 protein goal. If your tool can, also set the spreadsheet's time zone to the same value.
@@ -75,12 +76,35 @@ To append: read Log columns A:G, find the first empty row, and write the new row
 ## Step 2: Work out the meal
 Use the meal the user names. If none is given, pick the most likely one (morning food = Breakfast, a single treat = Snack, a main meal later = Dinner) and say what you assumed.
 
-## Step 3: Estimate each item
+## Step 3: Look up and estimate each item
 - Split the meal into separate food items and log one row each (e.g. eggs, bacon and bun are three rows).
-- Estimate protein, fat and carbs in grams and calories for the portion described, using typical nutrition data for that product or a standard serving.
-- If the user gives label values (e.g. "they are 60 cals each", "90 cals each"), use them exactly and scale the macros to match.
+- For each item, get nutrition data in this order and use the first that works:
+  1. Label values the user gives (e.g. "they are 60 cals each", or a photo of the label): use them exactly and scale the macros to match.
+  2. A food database lookup (see "Food data sources" below): Open Food Facts for branded or packaged products and barcodes, USDA FoodData Central for generic foods (meat, eggs, fruit, vegetables, rice, bread, milk).
+  3. Your own estimate from typical nutrition data for that product or a standard serving, if you can't make web requests or the lookup finds no good match.
+- Scale the per-100 g (or per-serving) values to the portion described.
 - Round to whole numbers (a half gram is fine for small items).
-- Check that calories roughly equal 4 x protein + 4 x carbs + 9 x fat.
+- Check that calories roughly equal 4 x protein + 4 x carbs + 9 x fat. If a database entry fails this check badly or looks wrong for the food, try the next match or fall back to an estimate.
+- In your reply, say which source you used for each item, briefly (e.g. "USDA", "Open Food Facts", "label", or "estimate").
+
+## Food data sources
+Both are free. Values are per 100 g unless a per-serving field is given. Skip a lookup if your environment can't make web requests.
+
+### USDA FoodData Central (generic foods)
+- Needs an API key in the api_key parameter. DEMO_KEY works for light use (about 30 requests an hour); the user can get a free key at https://fdc.nal.usda.gov/api-key-signup and give it to you during onboarding.
+- Search: GET https://api.nal.usda.gov/fdc/v1/foods/search?api_key=KEY&query=beef%20ground%2085%25%20lean%20raw&dataType=Foundation,SR%20Legacy&pageSize=5
+- Details for one food: GET https://api.nal.usda.gov/fdc/v1/food/FDC_ID?api_key=KEY
+- In each result's foodNutrients, read value by nutrientNumber: 203 Protein (g), 204 Total fat (g), 205 Carbohydrate (g), 208 Energy (kcal).
+- Limit dataType to Foundation and SR Legacy for generic foods; "Branded" is US-only packaged food.
+- Read each result's description and pick the one that matches the food and its state (raw vs cooked, lean %). Search ranking is loose: a beef search can return turkey or lamb first. Use USDA's naming style for better matches ("beef ground 85% lean meat 15% fat raw").
+
+### Open Food Facts (packaged and branded foods)
+- No key. Send a descriptive User-Agent, e.g. "CalorieTracker/1.0".
+- Search by name, limited to products sold in Canada: GET https://world.openfoodfacts.org/cgi/search.pl?search_terms=grimms%20pepperoni&search_simple=1&json=1&page_size=5&tagtype_0=countries&tag_contains_0=contains&tag_0=canada&fields=code,product_name,brands,serving_size,nutriments
+  (Drop the three tag parameters to search every country. Use the user's country from onboarding.)
+- By barcode: GET https://world.openfoodfacts.org/api/v2/product/BARCODE.json?fields=code,product_name,brands,serving_size,nutriments (status 1 means found).
+- In nutriments read energy-kcal_100g, proteins_100g, fat_100g, carbohydrates_100g, or the _serving versions with serving_size.
+- Data is crowd-sourced, so check it: prefer an entry from the user's country, compare a couple of matches, and apply the calorie check above. Some entries put per-serving numbers in the per-100 g fields.
 
 ## Step 4: Write the rows
 Append the rows to Log as described above. Then read the Daily Summary row for that date.
@@ -109,7 +133,7 @@ The sheet calculates these from the Grade Scale tab. If the user changes a cutof
 If the user corrects an item (portion, calories, wrong day or meal), find that row in Log and change only the cells that are wrong. Do not add a duplicate row. Then re-read the Daily Summary.
 
 ## Reply to the user
-Keep it short. Say what you logged (item and calories), then the day's running total: calories eaten and left of their goal, and protein eaten and left of their goal. Add a warning if calories are at the warning level or more. State any day or meal you assumed. Give the day's grades if the user asks or the day looks finished.
+Keep it short. Say what you logged (item, calories and source), then the day's running total: calories eaten and left of their goal, and protein eaten and left of their goal. Add a warning if calories are at the warning level or more. State any day or meal you assumed. Give the day's grades if the user asks or the day looks finished.
 
 ## Rules
 - Never change the Daily Summary formulas or the Grade Scale layout when logging.
