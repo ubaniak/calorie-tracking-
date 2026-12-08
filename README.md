@@ -19,6 +19,15 @@ If your assistant says it can't open links, open [`calorie-tracker/SKILL.md`](ca
 
 > **Google Sheets access is what decides how smooth this is.** Claude (with the Google Drive/Sheets connector), ChatGPT (with the Google Drive app on a plan that allows editing) and Gemini (with the Google Workspace / Sheets extension) can write to your sheet. Others will fall back to keeping the log in the chat and handing you CSV rows. Features and plan limits change often, so check your assistant's current settings.
 
+## Food database lookups (optional)
+
+Before estimating, the assistant looks each food up and tells you which source it used. For restaurant and chain items like McDonald's it searches the web for the chain's official nutrition page (your country's site first). For everything else it tries two free nutrition databases, then a quick web search if they have no good match:
+
+- **[Open Food Facts](https://world.openfoodfacts.org/)** for packaged and branded foods, by name or barcode. No key needed.
+- **[USDA FoodData Central](https://fdc.nal.usda.gov/)** for generic foods like ground beef, eggs or rice. It works out of the box with the shared `DEMO_KEY`, which is limited to about 30 lookups an hour. For more, get a free personal key at [fdc.nal.usda.gov/api-key-signup](https://fdc.nal.usda.gov/api-key-signup) (it arrives by email in a minute) and give it to the assistant when it asks during setup, or say "my USDA API key is ...". On a shared or public chat, leave it out and stick with `DEMO_KEY`.
+
+Lookups need an assistant that can fetch web pages or run code with internet access. In Claude, code execution may need `api.nal.usda.gov` and `world.openfoodfacts.org` allowed under **Settings > Capabilities**. If it can't reach them, it falls back to a web search, label values you give it, or its own estimate, so nothing breaks.
+
 ## Make it permanent (optional)
 
 The quick start lives in one chat. If you'd rather have the tracker ready in every new chat, set it up once on your platform. In each case, "the instructions" means the contents of [`calorie-tracker/SKILL.md`](calorie-tracker/SKILL.md): open it, click **Raw**, and copy everything.
