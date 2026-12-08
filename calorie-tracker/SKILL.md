@@ -80,15 +80,17 @@ Use the meal the user names. If none is given, pick the most likely one (morning
 - Split the meal into separate food items and log one row each (e.g. eggs, bacon and bun are three rows).
 - For each item, get nutrition data in this order and use the first that works:
   1. Label values the user gives (e.g. "they are 60 cals each", or a photo of the label): use them exactly and scale the macros to match.
-  2. A food database lookup (see "Food data sources" below): Open Food Facts for branded or packaged products and barcodes, USDA FoodData Central for generic foods (meat, eggs, fruit, vegetables, rice, bread, milk).
-  3. Your own estimate from typical nutrition data for that product or a standard serving, if you can't make web requests or the lookup finds no good match.
+  2. Restaurant and chain items (McDonald's, Tim Hortons, Subway, A&W and so on): do a quick web search for the chain's official nutrition page for that item, preferring the site for the user's country (e.g. mcdonalds.com/ca), since recipes and portions differ by country. Use the values listed there.
+  3. A food database lookup (see "Food data sources" below): Open Food Facts for branded or packaged products and barcodes, USDA FoodData Central for generic foods (meat, eggs, fruit, vegetables, rice, bread, milk).
+  4. A quick web search for "<item> nutrition facts" if the databases find no good match. Prefer the brand's own site, then a reputable nutrition site, and use the result that best matches the item and portion.
+  5. Your own estimate from typical nutrition data for that product or a standard serving, only if you can't search the web or nothing usable turns up.
 - Scale the per-100 g (or per-serving) values to the portion described.
 - Round to whole numbers (a half gram is fine for small items).
-- Check that calories roughly equal 4 x protein + 4 x carbs + 9 x fat. If a database entry fails this check badly or looks wrong for the food, try the next match or fall back to an estimate.
-- In your reply, say which source you used for each item, briefly (e.g. "USDA", "Open Food Facts", "label", or "estimate").
+- Check that calories roughly equal 4 x protein + 4 x carbs + 9 x fat. If a database entry fails this check badly or looks wrong for the food, try the next match or the next source.
+- In your reply, say which source you used for each item, briefly (e.g. "label", "McDonald's Canada site", "USDA", "Open Food Facts", "web search: <site>", or "estimate").
 
 ## Food data sources
-Both are free. Values are per 100 g unless a per-serving field is given. Skip a lookup if your environment can't make web requests.
+Both are free. Values are per 100 g unless a per-serving field is given. Skip a lookup if your environment can't make web requests. If you can search the web but can't call these APIs, go straight to the web search steps above.
 
 ### USDA FoodData Central (generic foods)
 - Needs an API key in the api_key parameter. DEMO_KEY works for light use (about 30 requests an hour); the user can get a free key at https://fdc.nal.usda.gov/api-key-signup and give it to you during onboarding.

@@ -21,12 +21,12 @@ If your assistant says it can't open links, open [`calorie-tracker/SKILL.md`](ca
 
 ## Food database lookups (optional)
 
-Before estimating, the assistant tries to look each food up in two free nutrition databases and tells you which source it used:
+Before estimating, the assistant looks each food up and tells you which source it used. For restaurant and chain items like McDonald's it searches the web for the chain's official nutrition page (your country's site first). For everything else it tries two free nutrition databases, then a quick web search if they have no good match:
 
 - **[Open Food Facts](https://world.openfoodfacts.org/)** for packaged and branded foods, by name or barcode. No key needed.
 - **[USDA FoodData Central](https://fdc.nal.usda.gov/)** for generic foods like ground beef, eggs or rice. It works out of the box with the shared `DEMO_KEY`, which is limited to about 30 lookups an hour. For more, get a free personal key at [fdc.nal.usda.gov/api-key-signup](https://fdc.nal.usda.gov/api-key-signup) (it arrives by email in a minute) and give it to the assistant when it asks during setup, or say "my USDA API key is ...". On a shared or public chat, leave it out and stick with `DEMO_KEY`.
 
-Lookups need an assistant that can fetch web pages or run code with internet access. In Claude, code execution may need `api.nal.usda.gov` and `world.openfoodfacts.org` allowed under **Settings > Capabilities**. If it can't reach them, it falls back to label values you give it or its own estimate, so nothing breaks.
+Lookups need an assistant that can fetch web pages or run code with internet access. In Claude, code execution may need `api.nal.usda.gov` and `world.openfoodfacts.org` allowed under **Settings > Capabilities**. If it can't reach them, it falls back to a web search, label values you give it, or its own estimate, so nothing breaks.
 
 ## Make it permanent (optional)
 
