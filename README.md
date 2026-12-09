@@ -19,6 +19,14 @@ If your assistant says it can't open links, open [`calorie-tracker/SKILL.md`](ca
 
 > **Google Sheets access is what decides how smooth this is.** Claude (with the Google Drive/Sheets connector), ChatGPT (with the Google Drive app on a plan that allows editing) and Gemini (with the Google Workspace / Sheets extension) can write to your sheet. Others will fall back to keeping the log in the chat and handing you CSV rows. Features and plan limits change often, so check your assistant's current settings.
 
+## What you see after each meal
+
+After logging, the assistant shows your day in a small highlighted box: your protein and calorie grades on top, then what you've had and what's left.
+
+> **Protein grade: D · Calorie grade: D**  
+> Protein: 88 g / 62 g left  
+> Calories: 826 / 1,174 left
+
 ## Food database lookups (optional)
 
 Before estimating, the assistant looks each food up and tells you which source it used. For restaurant and chain items like McDonald's it searches the web for the chain's official nutrition page (your country's site first). For everything else it tries two free nutrition databases, then a quick web search if they have no good match:
