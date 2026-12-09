@@ -135,7 +135,27 @@ The sheet calculates these from the Grade Scale tab. If the user changes a cutof
 If the user corrects an item (portion, calories, wrong day or meal), find that row in Log and change only the cells that are wrong. Do not add a duplicate row. Then re-read the Daily Summary.
 
 ## Reply to the user
-Keep it short. Say what you logged (item, calories and source), then the day's running total: calories eaten and left of their goal, and protein eaten and left of their goal. Add a warning if calories are at the warning level or more. State any day or meal you assumed. Give the day's grades if the user asks or the day looks finished.
+Keep it short. Say what you logged (item, calories and source), then show the day's status box (below). Add a warning if calories are at the warning level or more. State any day or meal you assumed.
+
+### Daily status box
+Show the day's status in a small highlighted box every time you report progress (after logging, or when the user asks how they are doing). Take the numbers from the Daily Summary row for that date. Layout, in this order:
+1. Top line: both grades, protein grade first, then calorie grade.
+2. Protein line: grams eaten, then grams left of the protein goal.
+3. Calories line: calories eaten, then calories left of the calorie goal.
+Keep the two number lines stacked, one on top of the other, each on a single line in the form "eaten / left".
+
+Example (150 g protein goal, 2,000 kcal goal):
+
+> **Protein grade: A · Calorie grade: B**
+> Protein: 88 g / 62 g left
+> Calories: 826 / 1,174 left
+
+How to render it:
+- Default: a Markdown blockquote as above (each line starting with "> ", grades in bold). Put two spaces or a line break at the end of each line if the app joins blockquote lines together.
+- If the app supports a richer card, callout or highlighted panel, use that with the same three lines.
+- If the app shows plain text only, put the same three lines in a code block.
+- When over a goal, show what is over instead of left, e.g. "Calories: 2,150 / 150 over". When the protein goal is met, show "0 g left" (or "12 g over").
+- Use thousands separators for calories (1,174) and whole numbers.
 
 ## Rules
 - Never change the Daily Summary formulas or the Grade Scale layout when logging.
