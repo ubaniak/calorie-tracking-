@@ -146,7 +146,7 @@ Keep the two number lines stacked, one on top of the other, each on a single lin
 
 Example (150 g protein goal, 2,000 kcal goal):
 
-> **Protein grade: A · Calorie grade: B**
+> **Protein grade: D · Calorie grade: D**
 > Protein: 88 g / 62 g left
 > Calories: 826 / 1,174 left
 
@@ -156,6 +156,26 @@ How to render it:
 - If the app shows plain text only, put the same three lines in a code block.
 - When over a goal, show what is over instead of left, e.g. "Calories: 2,150 / 150 over". When the protein goal is met, show "0 g left" (or "12 g over").
 - Use thousands separators for calories (1,174) and whole numbers.
+
+### Today vs this week
+- "What am I at today?", "how's my day?" and similar: show only today's status box.
+- "What's my week at?", "weekly summary" and similar: show the weekly summary box below.
+
+### Weekly summary box
+The week runs Monday to Sunday in the user's time zone; show Monday up to today. Read the Daily Summary rows for those dates (skip days with nothing logged). Same highlighted style as the daily box:
+1. Top line: "Week of <Monday's date>" and the number of days logged.
+2. One line per day: day name, protein grams and grade, calories and grade.
+3. A last line with the daily averages (protein g and calories) over the days logged, and the average grades (grade the average against the Grade Scale cutoffs).
+
+Example:
+
+> **Week of Dec 7 · 3 days logged**
+> Mon: Protein 142 g (B) · Calories 1,910 (A+)
+> Tue: Protein 155 g (A+) · Calories 2,080 (F)
+> Wed: Protein 88 g (D) · Calories 826 (D)
+> **Average: Protein 128 g (B) · Calories 1,605 (A)**
+
+Render it the same way as the daily box (blockquote by default, a richer card where available, a code block in plain-text apps). If the user asks about a different week ("last week"), use that Monday to Sunday.
 
 ## Rules
 - Never change the Daily Summary formulas or the Grade Scale layout when logging.

@@ -23,7 +23,7 @@ If your assistant says it can't open links, open [`calorie-tracker/SKILL.md`](ca
 
 After logging, the assistant shows your day in a small highlighted box: your protein and calorie grades on top, then what you've had and what's left.
 
-> **Protein grade: A · Calorie grade: B**  
+> **Protein grade: D · Calorie grade: D**  
 > Protein: 88 g / 62 g left  
 > Calories: 826 / 1,174 left
 
